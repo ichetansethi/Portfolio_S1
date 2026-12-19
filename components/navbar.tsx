@@ -1,39 +1,34 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { motion, useScroll, useSpring } from "framer-motion";
+
+const links = [
+  ["about", "/#about"],
+  ["experience", "/#experience"],
+  ["projects", "/#projects"],
+  ["blog", "/blog"],
+  ["contact", "/#contact"],
+];
 
 export default function Navbar() {
-  const pathname = usePathname();
-
-  const linkClass = (href: string) =>
-    `transition-colors ${
-      pathname.startsWith(href)
-        ? "text-white"
-        : "text-gray-500 hover:text-white"
-    }`;
-
+  const { scrollYProgress } = useScroll();
+  const w = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
-    <nav className="w-full border-b border-gray-800/50">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-lg font-bold tracking-widest text-netflix-red"
-        >
-          CS
-        </Link>
-
-        <div className="flex gap-8 text-sm">
-          <Link href="/episodes" className={linkClass("/episodes")}>
-            Episodes
+    <>
+      <motion.div style={{ scaleX: w }} className="fixed top-0 left-0 right-0 h-[2px] flame-bg origin-left z-50" />
+      <header className="fixed top-4 inset-x-0 z-40 flex justify-center px-4">
+        <nav className="flex items-center gap-1 rounded-full border border-white/10 bg-bg/70 backdrop-blur-xl px-2 py-1.5 shadow-2xl shadow-black/40">
+          <Link href="/" className="font-display font-semibold px-3 text-sm">
+            c<span className="flame">.</span>s
           </Link>
-          <Link href="/about" className={linkClass("/about")}>
-            About
-          </Link>
-          <Link href="/contact" className={linkClass("/contact")}>
-            Contact
-          </Link>
-        </div>
-      </div>
-    </nav>
+          {links.map(([l, h]) => (
+            <a key={l} href={h} className="hidden sm:block px-3 py-1.5 rounded-full text-sm text-muted hover:text-ink hover:bg-white/5 transition">
+              {l}
+            </a>
+          ))}
+          <a href="/#contact" className="sm:hidden px-3 py-1.5 text-sm text-muted">contact</a>
+        </nav>
+      </header>
+    </>
   );
 }

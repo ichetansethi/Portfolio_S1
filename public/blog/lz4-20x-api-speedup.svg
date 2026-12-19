@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="-apple-system,Helvetica,Arial,sans-serif"><defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d00"/><stop offset="1" stop-color="#ffc15a"/></linearGradient><radialGradient id="g" cx=".8" cy="0" r=".9"><stop offset="0" stop-color="#ff6a1a" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="630" fill="#0b0806"/><rect width="1200" height="630" fill="url(#g)"/>
+<text x="60" y="80" fill="#ff6a1a" font-family="monospace" font-size="22" letter-spacing="4">PERFORMANCE · LZ4</text>
+<text x="60" y="140" fill="#f6eee7" font-size="44" font-weight="700">Red dashboards to green: 20x faster</text>
+<text x="60" y="230" fill="#a1968c" font-size="22">Before</text>
+<rect x="60" y="250" width="1000" height="70" rx="14" fill="#3a1410"/><rect x="60" y="250" width="1000" height="70" rx="14" fill="none" stroke="#ff4d4d" stroke-opacity=".7"/>
+<text x="86" y="296" fill="#ffb3a8" font-size="28" font-weight="600">decompress on every request · 2–3 s</text>
+<text x="60" y="390" fill="#a1968c" font-size="22">After (LZ4, end to end)</text>
+<rect x="60" y="410" width="1000" height="70" rx="14" fill="#14100d" stroke="#ffffff14"/>
+<rect x="60" y="410" width="50" height="70" rx="14" fill="url(#f)"/>
+<text x="130" y="456" fill="#f6eee7" font-size="28" font-weight="600">&lt; 100 ms</text>
+<text x="1060" y="600" text-anchor="end" fill="url(#f)" font-size="120" font-weight="800">20x</text>
+<g transform="translate(60 520)" font-family="monospace" font-size="18" fill="#a1968c">
+<circle cx="8" cy="8" r="7" fill="#ff4d4d"/><text x="24" y="14">all red</text>
+<text x="110" y="14">→</text>
+<circle cx="168" cy="8" r="7" fill="#37d67a"/><text x="184" y="14">all green</text></g>
+</svg>
